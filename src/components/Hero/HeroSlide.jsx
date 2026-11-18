@@ -67,15 +67,31 @@ export default function HeroSlide({ slide, isActive, index }) {
           </div>
 
           {/* Large Powerful Industrial Headline */}
-          <h1 className="hero-headline">
-            <span className="headline-line">{slide.title}</span>
-            {slide.titleAccent && (
-              <span className="headline-line hero-headline-accent">
-                {slide.titleAccent}
-              </span>
-            )}
-            {slide.titleEnd && (
-              <span className="headline-line">{slide.titleEnd}</span>
+          <h1 className={`hero-headline ${slide.headlineMain ? 'hero-headline-custom' : ''}`}>
+            {slide.headlineMain ? (
+              <>
+                <span className="headline-line hero-headline-primary">
+                  {slide.headlineLead || 'MS'}{' '}
+                  <span className="hero-headline-accent">
+                    {slide.headlineAccent || 'PIPE FITTINGS'}
+                  </span>
+                </span>
+                <span className="headline-line hero-headline-sub">
+                  {slide.headlineSub}
+                </span>
+              </>
+            ) : (
+              <>
+                <span className="headline-line">{slide.title}</span>
+                {slide.titleAccent && (
+                  <span className="headline-line hero-headline-accent">
+                    {slide.titleAccent}
+                  </span>
+                )}
+                {slide.titleEnd && (
+                  <span className="headline-line">{slide.titleEnd}</span>
+                )}
+              </>
             )}
           </h1>
 
