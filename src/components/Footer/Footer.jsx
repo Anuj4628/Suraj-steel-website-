@@ -28,6 +28,8 @@ export default function Footer() {
     email: 'surajpipefitting21@gmail.com',
     address:
       '(Shop) Plumbhar Chawl, Shantabai Building, Ground Floor, Shop No. 6, 4th Cross Lane, Khetwadi, Pathe Bapurao Marg, Mumbai - 400004.',
+    registeredAddress:
+      'Gala No. 19, Plot No. 22, Old EPCO, Geneses MIDC, Umroli (East), District Palghar – 401404, Maharashtra, India.',
   };
 
   // Robust copy to clipboard with fallback
@@ -300,6 +302,50 @@ export default function Footer() {
                       Shop No. 6, 4th Cross Lane, Khetwadi,
                       <br />
                       Pathe Bapurao Marg, Mumbai - 400004.
+                    </address>
+                  </div>
+                </div>
+
+                {/* Registered & Manufacturing Address with Copy Button */}
+                <div className="contact-row contact-row-address">
+                  <div className="contact-icon-box" aria-hidden="true">
+                    <MapPin size={16} />
+                  </div>
+                  <div className="contact-content">
+                    <div className="address-header-row">
+                      <span className="contact-label">Registered &amp; Manufacturing Address</span>
+                      <button
+                        type="button"
+                        className={`copy-btn copy-btn-address ${
+                          copiedKey === 'regAddress' ? 'copied' : ''
+                        }`}
+                        onClick={() => handleCopy(contactDetails.registeredAddress, 'regAddress')}
+                        aria-label="Copy registered and manufacturing address to clipboard"
+                        title="Copy registered & manufacturing address"
+                      >
+                        {copiedKey === 'regAddress' ? (
+                          <>
+                            <Check size={13} className="copy-icon" />
+                            <span className="copied-text">Address copied!</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy size={13} className="copy-icon" />
+                            <span className="copy-hint-text">Copy</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                    <address className="contact-address-text">
+                      Gala No. 19, Plot No. 22,
+                      <br />
+                      Old EPCO, Geneses MIDC,
+                      <br />
+                      Umroli (East),
+                      <br />
+                      District Palghar &ndash; 401404,
+                      <br />
+                      Maharashtra, India.
                     </address>
                   </div>
                 </div>

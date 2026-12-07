@@ -35,6 +35,10 @@ export default function Contact() {
       '(Shop) Plumbhar Chawl, Shantabai Building, Ground Floor, Shop No. 6, 4th Cross Lane, Khetwadi, Pathe Bapurao Marg, Mumbai - 400004.',
     mapAddressQuery:
       'Shop No. 6, Shantabai Building, Plumbhar Chawl, 4th Cross Lane, Khetwadi, Pathe Bapurao Marg, Mumbai, Maharashtra 400004, India',
+    registeredAddress:
+      'Gala No. 19, Plot No. 22, Old EPCO, Geneses MIDC, Umroli (East), District Palghar – 401404, Maharashtra, India.',
+    registeredMapQuery:
+      'Gala No. 19, Plot No. 22, Old EPCO, Geneses MIDC, Umroli (East), District Palghar – 401404, Maharashtra, India',
   };
 
   // Copy state feedback
@@ -210,6 +214,10 @@ export default function Contact() {
     verifiedContact.mapAddressQuery
   )}`;
 
+  const registeredDirectionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+    verifiedContact.registeredMapQuery
+  )}`;
+
   return (
     <div className="contact-page">
       {/* 1. CONTACT PAGE HERO */}
@@ -310,6 +318,62 @@ export default function Contact() {
                     className="card-ext-link"
                   >
                     <span>View on Google Maps</span>
+                    <ExternalLink size={13} />
+                  </a>
+                </div>
+              </div>
+
+              {/* A2. Registered & Manufacturing Address Card */}
+              <div className="contact-card address-card">
+                <div className="contact-card-top">
+                  <div className="icon-badge icon-badge-blue" aria-hidden="true">
+                    <MapPin size={20} />
+                  </div>
+                  <div className="contact-card-meta">
+                    <span className="card-mini-label">WORKS &amp; REGISTERED OFFICE</span>
+                    <h3 className="card-main-title">Registered &amp; Manufacturing Address</h3>
+                  </div>
+                </div>
+
+                <address className="contact-address-block">
+                  Gala No. 19, Plot No. 22,
+                  <br />
+                  Old EPCO, Geneses MIDC,
+                  <br />
+                  Umroli (East),
+                  <br />
+                  District Palghar &ndash; 401404,
+                  <br />
+                  Maharashtra, India.
+                </address>
+
+                <div className="card-action-row">
+                  <button
+                    type="button"
+                    className={`copy-control-btn ${copiedKey === 'regAddress' ? 'is-copied' : ''}`}
+                    onClick={() => handleCopy(verifiedContact.registeredAddress, 'regAddress')}
+                    aria-label="Copy registered and manufacturing address"
+                  >
+                    {copiedKey === 'regAddress' ? (
+                      <>
+                        <Check size={14} className="copy-icon-success" />
+                        <span>Address Copied!</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy size={14} />
+                        <span>Copy Address</span>
+                      </>
+                    )}
+                  </button>
+
+                  <a
+                    href={registeredDirectionsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="card-ext-link"
+                  >
+                    <span>Get Directions</span>
                     <ExternalLink size={13} />
                   </a>
                 </div>

@@ -1,0 +1,59 @@
+/**
+ * SURAJ PIPE AND FITTING — BRAND LOGO WATERMARK OVERLAY
+ * Full-opacity (100%), crisp bottom-right branding across all product & material photos.
+ */
+
+.spf-watermark-overlay {
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  width: 32%;
+  min-width: 118px;
+  max-width: 165px;
+  opacity: 1;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  z-index: 2;
+  line-height: 0;
+}
+
+/* Detail showcase pages already place a "Ready Stock" pill at bottom: 14px; right: 14px */
+.spf-watermark-overlay--above-pill {
+  bottom: 50px;
+  right: 14px;
+  width: 32%;
+  min-width: 130px;
+  max-width: 185px;
+}
+
+.spf-watermark-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  /* Tight white contour edge keeps red & navy crisp on dark steel without any rectangular box */
+  filter: drop-shadow(0 0 1.4px rgba(255, 255, 255, 0.96))
+          drop-shadow(0 0 0.6px rgba(255, 255, 255, 0.96));
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+@media (max-width: 640px) {
+  .spf-watermark-overlay {
+    bottom: 8px;
+    right: 10px;
+    width: 31%;
+    min-width: 108px;
+    max-width: 150px;
+  }
+
+  .spf-watermark-overlay--above-pill {
+    bottom: 46px;
+    right: 12px;
+    width: 31%;
+    min-width: 112px;
+    max-width: 155px;
+  }
+}

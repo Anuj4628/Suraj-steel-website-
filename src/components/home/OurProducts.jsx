@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { featuredProducts } from '../../data/products';
+import WatermarkedImage from '../common/WatermarkedImage';
 import './OurProducts.css';
 
 export default function OurProducts() {
@@ -51,7 +52,7 @@ export default function OurProducts() {
                     </div>
 
                     {/* Product Photograph */}
-                    <img
+                    <WatermarkedImage
                       src={product.image}
                       alt={product.alt || product.title}
                       className="product-card-image"

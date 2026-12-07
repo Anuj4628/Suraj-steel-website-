@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ChevronRight, ArrowRight, ShieldCheck, CheckCircle2 } from 'lucide-react';
 import { materials } from '../../data/productCatalog';
 import { materialHeroImages } from '../../data/productAssets';
+import WatermarkedImage from '../../components/common/WatermarkedImage';
 import './Materials.css';
 
 export default function Materials() {
@@ -78,7 +79,7 @@ export default function Materials() {
                 <article key={mat.id} className="mat-catalog-card">
                   {/* Media Container */}
                   <div className="mat-card-media">
-                    <img
+                    <WatermarkedImage
                       src={image}
                       alt={mat.name}
                       className="mat-card-img"

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ChevronRight, ArrowRight, ShieldCheck, Layers } from 'lucide-react';
 import { products } from '../../data/productCatalog';
 import { productHeroImages } from '../../data/productAssets';
+import WatermarkedImage from '../../components/common/WatermarkedImage';
 import './Products.css';
 
 export default function Products() {
@@ -59,7 +60,7 @@ export default function Products() {
               return (
                 <article key={product.id} className="category-card">
                   <div className="category-card-media">
-                    <img
+                    <WatermarkedImage
                       src={heroImage}
                       alt={product.name}
                       className="category-card-image"

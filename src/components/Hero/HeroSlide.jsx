@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowRight, ChevronRight, ShieldCheck, CheckCircle2, Truck, Globe2 } from 'lucide-react';
 import Button from '../Button/Button';
 
-export default function HeroSlide({ slide, isActive, index }) {
+export default function HeroSlide({ slide, isActive, index, totalSlides = 5 }) {
   // Industrial Trust & Supply Capability Badges (Replacing technical specs)
   const trustBadges = [
     {
@@ -37,7 +37,7 @@ export default function HeroSlide({ slide, isActive, index }) {
       aria-hidden={!isActive}
       role="group"
       aria-roledescription="slide"
-      aria-label={`Slide ${slide.index} of 04: ${slide.title}`}
+      aria-label={`Slide ${slide.index} of ${String(totalSlides).padStart(2, '0')}: ${slide.title}`}
     >
       {/* Background Image Container */}
       <div className="hero-image-wrapper">

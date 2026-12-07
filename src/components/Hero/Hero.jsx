@@ -103,7 +103,7 @@ export default function Hero() {
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
     >
-      {/* 4 Slides Container */}
+      {/* 5 Slides Container */}
       <div className="hero-slides-viewport">
         {heroSlides.map((slide, index) => (
           <HeroSlide
@@ -111,11 +111,12 @@ export default function Hero() {
             slide={slide}
             isActive={currentSlide === index}
             index={index}
+            totalSlides={totalSlides}
           />
         ))}
       </div>
 
-      {/* Hero Controls: Indicators (01 02 03 04) + Minimalist Prev/Next Arrows */}
+      {/* Hero Controls: Indicators (01 02 03 04 05) + Minimalist Prev/Next Arrows */}
       <SliderControls
         totalSlides={totalSlides}
         currentSlide={currentSlide}

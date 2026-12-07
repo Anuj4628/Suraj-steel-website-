@@ -21,6 +21,15 @@ import copperPipesTubes from '../assets/copper all images for material cards/pip
 import copperRodsBars from '../assets/copper all images for material cards/rods and bars.jpeg';
 import copperSheetsPlates from '../assets/copper all images for material cards/sheets and plates.jpeg';
 
+// Import product-specific Alloy Steel images from "alloy steel material images"
+import alloySteelButtweld from '../assets/alloy steel material images/butt weld fittings.webp';
+import alloySteelFasteners from '../assets/alloy steel material images/fasteners.webp';
+import alloySteelFlanges from '../assets/alloy steel material images/flange.webp';
+import alloySteelForgeFittings from '../assets/alloy steel material images/forge fittings.webp';
+import alloySteelPipesTubes from '../assets/alloy steel material images/pipes and tubes.webp';
+import alloySteelRodsBars from '../assets/alloy steel material images/rods and bars.webp';
+import alloySteelSheetsPlates from '../assets/alloy steel material images/sheets and plates.webp';
+
 // Import material showcase images for the 9 core materials
 import stainlessSteelMatImg from '../assets/Product Section/Material Imges/stainless steel.jpg';
 import carbonSteelMatImg from '../assets/Product Section/Material Imges/carbon.png';
@@ -40,6 +49,17 @@ export const copperProductImages = {
   'pipes-tubes': copperPipesTubes,
   'sheets-plates': copperSheetsPlates,
   'rods-bars': copperRodsBars,
+};
+
+// Dedicated product-specific Alloy Steel image map (shared across Materials and Products sections)
+export const alloySteelProductImages = {
+  'forge-fittings': alloySteelForgeFittings,
+  'flanges': alloySteelFlanges,
+  'buttweld-fittings': alloySteelButtweld,
+  'fasteners': alloySteelFasteners,
+  'pipes-tubes': alloySteelPipesTubes,
+  'sheets-plates': alloySteelSheetsPlates,
+  'rods-bars': alloySteelRodsBars,
 };
 
 // Material listing showcase images map
@@ -88,9 +108,12 @@ const productSubfolders = {
  * Get product-material image with intelligent matching and genuine fallbacks
  */
 export function getProductMaterialImage(productId, materialId) {
-  // 1. If material is copper, use the dedicated product-specific copper image
+  // 1. Use dedicated product-specific image maps when available
   if (materialId === 'copper' && copperProductImages[productId]) {
     return copperProductImages[productId];
+  }
+  if (materialId === 'alloy-steel' && alloySteelProductImages[productId]) {
+    return alloySteelProductImages[productId];
   }
 
   const subfolder = productSubfolders[productId];
@@ -141,4 +164,14 @@ export function getProductMaterialImage(productId, materialId) {
 
   // 4. Fallback to product hero image
   return productHeroImages[productId] || forgedFittingsHero;
+}
+
+/**
+ * Optional object-position adjustment so aspect-cropped cards stay centered on the product
+ */
+export function getProductMaterialImageStyle(productId, materialId) {
+  if (materialId === 'alloy-steel' && productId === 'flanges') {
+    return { objectPosition: 'center 55%' };
+  }
+  return undefined;
 }

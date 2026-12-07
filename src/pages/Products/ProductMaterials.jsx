@@ -2,8 +2,9 @@ import React from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { ChevronRight, ArrowRight, ShieldCheck, CheckCircle2 } from 'lucide-react';
 import { products, materials, getProductMaterialInfo } from '../../data/productCatalog';
-import { getProductMaterialImage } from '../../data/productAssets';
+import { getProductMaterialImage, getProductMaterialImageStyle } from '../../data/productAssets';
 import { getProductMaterialPath } from '../../data/seoSlugs';
+import WatermarkedImage from '../../components/common/WatermarkedImage';
 import './ProductMaterials.css';
 
 export default function ProductMaterials() {
@@ -90,10 +91,11 @@ export default function ProductMaterials() {
               return (
                 <article key={material.id} className="material-card">
                   <div className="material-card-media">
-                    <img
+                    <WatermarkedImage
                       src={cardImage}
                       alt={`${material.name} ${product.name}`}
                       className="material-card-image"
+                      style={getProductMaterialImageStyle(product.id, material.id)}
                       loading="lazy"
                       width="380"
                       height="240"

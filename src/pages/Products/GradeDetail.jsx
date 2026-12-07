@@ -17,9 +17,10 @@ import {
   Layers,
 } from 'lucide-react';
 import { products, materials, getProductMaterialInfo } from '../../data/productCatalog';
-import { getProductMaterialImage } from '../../data/productAssets';
+import { getProductMaterialImage, getProductMaterialImageStyle } from '../../data/productAssets';
 import { getGradeMetadata } from '../../data/gradeMetadata';
 import { extractMaterialId, extractGradeId, getProductMaterialPath, getGradeDetailPath } from '../../data/seoSlugs';
+import WatermarkedImage from '../../components/common/WatermarkedImage';
 import './GradeDetail.css';
 
 export default function GradeDetail() {
@@ -75,10 +76,12 @@ export default function GradeDetail() {
             {/* Left Media Column */}
             <div className="gd-showcase-media">
               <div className="gd-showcase-img-wrap">
-                <img
+                <WatermarkedImage
                   src={heroImage}
                   alt={`${grade.designation} ${product.name}`}
                   className="gd-showcase-img"
+                  style={getProductMaterialImageStyle(productId, cleanMaterialId)}
+                  watermarkPlacement="above-pill"
                   loading="eager"
                   width="540"
                   height="400"

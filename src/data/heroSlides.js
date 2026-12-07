@@ -1,13 +1,15 @@
 /**
  * SURAJ PIPING — HERO SLIDES DATA
- * Exactly 4 data-driven slides in required order:
- * 1. FORGED FITTINGS
- * 2. FLANGES
- * 3. PIPES & TUBES
- * 4. FLANGE FORGING PROCESS
+ * Exactly 5 data-driven slides in required order:
+ * 1. SS PIPE FITTINGS
+ * 2. MS PIPE FITTINGS
+ * 3. FLANGES
+ * 4. PIPES & TUBES
+ * 5. FLANGE FORGING PROCESS
  */
 
 import forgedFittingsImage from '../assets/hero/forged-fittings-hero.webp';
+import msPipeFittingsImage from '../assets/hero/ms-pipe-fittings-hero.jpg';
 import flangesImage from '../assets/hero/stainless-steel-flanges-hero.webp';
 import pipesTubesImage from '../assets/hero/stainless-steel-pipes-tubes-hero.webp';
 import forgingProcessImage from '../assets/hero/industrial-flange-forging-hero.webp';
@@ -17,16 +19,16 @@ export const heroSlides = [
     id: 1,
     index: '01',
     eyebrow: 'PRECISION ENGINEERED COMPONENTS',
-    headlineLead: 'MS',
+    headlineLead: 'SS',
     headlineAccent: 'PIPE FITTINGS',
-    headlineMain: 'MS PIPE FITTINGS',
+    headlineMain: 'SS PIPE FITTINGS',
     headlineSub: 'Precision Engineered for Industrial Applications',
-    title: 'MS PIPE FITTINGS',
+    title: 'SS PIPE FITTINGS',
     titleAccent: null,
     titleEnd: 'Precision Engineered for Industrial Applications',
-    description: 'Explore our premium Mild Steel (MS) Pipe Fittings, manufactured for strength, durability and reliable performance across demanding industrial piping applications.',
+    description: 'Explore our premium Stainless Steel (SS) Pipe Fittings, manufactured for corrosion resistance, strength and reliable performance across demanding industrial piping applications.',
     primaryCta: {
-      text: 'Explore MS Pipe Fittings',
+      text: 'Explore SS Pipe Fittings',
       link: '/products',
     },
     secondaryCta: {
@@ -34,7 +36,7 @@ export const heroSlides = [
       link: '/contact?inquiry=quote',
     },
     image: forgedFittingsImage,
-    alt: 'Mild steel MS pipe fittings precision engineered for demanding industrial piping applications',
+    alt: 'Stainless steel SS pipe fittings precision engineered for demanding industrial piping applications',
     specs: [
       { value: 'ASTM A182 / B16.11', label: 'STANDARDS' },
       { value: '2000# / 3000# / 6000#', label: 'PRESSURE CLASS' },
@@ -44,6 +46,35 @@ export const heroSlides = [
   {
     id: 2,
     index: '02',
+    eyebrow: 'PRECISION ENGINEERED COMPONENTS',
+    headlineLead: 'MS',
+    headlineAccent: 'PIPE FITTINGS',
+    headlineMain: 'MS PIPE FITTINGS',
+    headlineSub: 'Strength. Precision. Industrial Reliability.',
+    title: 'MS PIPE FITTINGS',
+    titleAccent: null,
+    titleEnd: 'Strength. Precision. Industrial Reliability.',
+    description: 'Explore our range of Mild Steel (MS) Pipe Fittings, engineered for strength, durability, and dependable performance across demanding industrial piping applications.',
+    primaryCta: {
+      text: 'Explore MS Pipe Fittings',
+      link: '/products',
+    },
+    secondaryCta: {
+      text: 'Get Instant Quote',
+      link: '/contact?inquiry=quote',
+    },
+    image: msPipeFittingsImage,
+    imagePosition: 'right center',
+    alt: 'Black Mild Steel (MS) Pipe Fittings including elbows, tees, reducers, and pipe caps',
+    specs: [
+      { value: 'ASTM A234 / IS 1239', label: 'STANDARDS' },
+      { value: 'SCH 40 / 80 / XS', label: 'WALL SCHEDULES' },
+      { value: '1/2" to 24" NB', label: 'SIZE RANGE' },
+    ],
+  },
+  {
+    id: 3,
+    index: '03',
     eyebrow: 'INDUSTRIAL FLANGE SOLUTIONS',
     title: 'Precision Engineered',
     titleAccent: 'Flanges for Industrial',
@@ -66,8 +97,8 @@ export const heroSlides = [
     ],
   },
   {
-    id: 3,
-    index: '03',
+    id: 4,
+    index: '04',
     eyebrow: 'STAINLESS STEEL PIPING SOLUTIONS',
     title: 'Quality Pipes & Tubes',
     titleAccent: 'for Critical Industrial',
@@ -90,8 +121,8 @@ export const heroSlides = [
     ],
   },
   {
-    id: 4,
-    index: '04',
+    id: 5,
+    index: '05',
     eyebrow: 'FORGING & MANUFACTURING',
     title: 'From Precision',
     titleAccent: 'Forging to Quality',

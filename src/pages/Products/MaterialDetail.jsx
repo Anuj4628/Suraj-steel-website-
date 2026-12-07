@@ -13,8 +13,9 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { products, materials, getProductMaterialInfo } from '../../data/productCatalog';
-import { getProductMaterialImage } from '../../data/productAssets';
+import { getProductMaterialImage, getProductMaterialImageStyle } from '../../data/productAssets';
 import { extractMaterialId, getGradeDetailPath } from '../../data/seoSlugs';
+import WatermarkedImage from '../../components/common/WatermarkedImage';
 import './MaterialDetail.css';
 
 export default function MaterialDetail() {
@@ -82,10 +83,12 @@ export default function MaterialDetail() {
             {/* Left Media Showcase */}
             <div className="md-showcase-media">
               <div className="md-showcase-img-wrap">
-                <img
+                <WatermarkedImage
                   src={heroImage}
                   alt={info.title}
                   className="md-showcase-img"
+                  style={getProductMaterialImageStyle(productId, cleanMaterialId)}
+                  watermarkPlacement="above-pill"
                   loading="eager"
                   width="540"
                   height="400"

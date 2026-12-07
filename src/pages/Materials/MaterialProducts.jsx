@@ -2,8 +2,9 @@ import React from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { ChevronRight, ArrowRight, ShieldCheck, CheckCircle2, Layers } from 'lucide-react';
 import { getMaterial, getProductsForMaterial, materials } from '../../data/productCatalog';
-import { materialHeroImages, getProductMaterialImage } from '../../data/productAssets';
+import { materialHeroImages, getProductMaterialImage, getProductMaterialImageStyle } from '../../data/productAssets';
 import { getProductMaterialPath } from '../../data/seoSlugs';
+import WatermarkedImage from '../../components/common/WatermarkedImage';
 import './MaterialProducts.css';
 
 export default function MaterialProducts() {
@@ -56,7 +57,7 @@ export default function MaterialProducts() {
             {/* Showcase Media */}
             <div className="mp-banner-media">
               <div className="mp-media-card">
-                <img
+                <WatermarkedImage
                   src={heroImage}
                   alt={`${material.name} Raw Material Stock`}
                   className="mp-hero-img"
@@ -111,10 +112,11 @@ export default function MaterialProducts() {
                 <article key={product.id} className="mp-product-card">
                   {/* Product Media */}
                   <div className="mp-card-media">
-                    <img
+                    <WatermarkedImage
                       src={productImage}
                       alt={`${material.name} ${product.name}`}
                       className="mp-card-img"
+                      style={getProductMaterialImageStyle(product.id, material.id)}
                       loading="lazy"
                       width="380"
                       height="240"
