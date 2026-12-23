@@ -10,6 +10,7 @@ import Materials from '../pages/Materials/Materials';
 import MaterialProducts from '../pages/Materials/MaterialProducts';
 import Certificates from '../pages/Certificates/Certificates';
 import Contact from '../pages/Contact/Contact';
+import SeoManager from '../components/common/SeoManager';
 
 /**
  * ScrollToTop helper ensures every route change begins at the top of the viewport
@@ -31,6 +32,7 @@ function ScrollToTop() {
 export default function AppRoutes() {
   return (
     <>
+      <SeoManager />
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<Home />} />

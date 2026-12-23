@@ -1,0 +1,88 @@
+================================================================================
+SURAJ PIPE AND FITTING — PRODUCTION HOSTING & DEPLOYMENT GUIDE
+================================================================================
+
+1. APPLICATION ARCHITECTURE & HOSTING REQUIREMENTS
+--------------------------------------------------------------------------------
+- Application Type : Static Single-Page Application (React 18 + Vite 5 + React Router v6)
+- Node.js Runtime  : NOT required on the hosting server.
+- Database         : NOT required.
+- Web Server       : Any standard Apache (with mod_rewrite enabled), Nginx, cPanel,
+                     Hostinger, or static hosting environment.
+- Package File     : Suraj-Steel-Production-Hosting.zip (~75.8 MB, 220 files)
+
+2. WHICH FILES TO UPLOAD & EXACT UPLOAD LOCATION
+--------------------------------------------------------------------------------
+Upload the ZIP file `Suraj-Steel-Production-Hosting.zip` and extract its contents
+directly into your domain's public document root:
+
+- cPanel (Primary Domain)  : /public_html/
+- cPanel (Addon/Subdomain) : /public_html/<your-subdomain-folder>/ (or the
+                             configured Document Root in Domains)
+- Hostinger (hPanel)       : /domains/<your-domain>/public_html/
+
+After extraction, the document root MUST contain these files directly:
+  - index.html
+  - .htaccess   (Important: hidden dotfile; enable "Show Hidden Files" in File Manager)
+  - robots.txt
+  - sitemap.xml
+  - suraj-logo.jpg
+  - assets/     (folder containing all bundled JS, CSS, and optimized images)
+
+Tip: Upload the ZIP file using cPanel/Hostinger File Manager and click "Extract"
+inside `public_html`. Delete the `.zip` file from `public_html` after extraction.
+(If you extract on your PC first and upload via FTP, make sure your FTP client
+is configured to show and upload hidden dotfiles so `.htaccess` is not skipped.)
+
+3. DOMAIN & SEO FINALIZATION (AFTER DOMAIN IS CONNECTED)
+--------------------------------------------------------------------------------
+Canonical URLs, Open Graph URLs, and per-page titles/descriptions update
+automatically in the browser based on your live domain.
+
+For search engine crawling, update the placeholder domain in two text files
+inside `public_html`:
+  1. `robots.txt`  — Replace `YOUR-DOMAIN.com` with your actual domain name.
+  2. `sitemap.xml` — Find and replace `YOUR-DOMAIN.com` with your actual domain
+                     name (contains 351 catalog, material, and grade URLs).
+
+4. HOW TO CONFIGURE THE DOMAIN & ENABLE SSL (HTTPS)
+--------------------------------------------------------------------------------
+1. Point your domain's DNS A record (or nameservers) to your hosting provider.
+2. In cPanel ("SSL/TLS Status" -> Run AutoSSL) or Hostinger hPanel ("SSL" ->
+   Install Free Let's Encrypt SSL), issue an SSL certificate for your domain.
+3. Enable "Force HTTPS Redirect" in cPanel/Hostinger, OR uncomment the two
+   HTTPS rewrite lines in `.htaccess`:
+     RewriteCond %{HTTPS} !=on
+     RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+5. ROUTING & APACHE (.htaccess) CONFIGURATION
+--------------------------------------------------------------------------------
+The included `.htaccess` file configures:
+- Apache `mod_rewrite` SPA fallback: all non-file/non-directory requests
+  (e.g., `/about`, `/products/flanges/...`, `/materials/stainless-steel`)
+  serve `/index.html` with HTTP 200 so direct links, page refreshes, and
+  "Open in new tab" work without 404 errors.
+- Modern MIME types (`.webp`, `.avif`, `.svg`, `.woff2`, `.json`, `.xml`).
+- Gzip compression (`mod_deflate`) and long-term caching for `/assets/*` while
+  keeping `index.html`, `robots.txt`, and `sitemap.xml` uncached.
+
+6. POST-DEPLOYMENT VERIFICATION CHECKLIST
+--------------------------------------------------------------------------------
+Once uploaded to your live host, verify:
+  [ ] https://yourdomain.com/ loads the home page with images, fonts, and styles.
+  [ ] https://yourdomain.com/about loads directly and survives a browser refresh.
+  [ ] https://yourdomain.com/products/flanges/stainless-steel-flanges-manufactured-in-mumbai
+      loads directly and survives a browser refresh.
+  [ ] https://yourdomain.com/products/flanges/stainless-steel-flanges-manufactured-in-mumbai/stainless-steel-304-flanges-manufactured-in-mumbai
+      loads directly and survives a browser refresh.
+  [ ] https://yourdomain.com/materials/stainless-steel loads directly.
+  [ ] https://yourdomain.com/contact loads and WhatsApp/email/map links work.
+  [ ] https://yourdomain.com/robots.txt and /sitemap.xml are accessible.
+  [ ] Browser DevTools Console & Network tabs show no 404 or mixed-content errors.
+
+7. VERCEL COMPATIBILITY NOTE
+--------------------------------------------------------------------------------
+All changes (`public/.htaccess`, `public/robots.txt`, `public/sitemap.xml`,
+`index.html`, and `SeoManager.jsx`) are fully compatible with Vercel. Vercel
+ignores `.htaccess` and continues to build and serve the Vite app normally.
+================================================================================
